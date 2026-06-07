@@ -1,8 +1,8 @@
-# Import functions from task_manager.task_utils package
+# main.py
 from task_manager.task_utils import add_task, mark_task_as_complete, view_pending_tasks, calculate_progress
 
-# Define the main function
 def main():
+    tasks = []
     while True:
         print("Task Management System")
         print("1. Add Task")
@@ -16,18 +16,18 @@ def main():
             title = input("Enter task title: ")
             description = input("Enter task description: ")
             due_date = input("Enter task due date (YYYY-MM-DD): ")
-            priority = input("Enter task priority (1-5): ")
-            add_task(title, description, due_date, int(priority))
+            priority = int(input("Enter task priority (1-5): "))
+            tasks = add_task(tasks, title, description, due_date, priority)
         elif choice == "2":    
             try:
                 index = int(input("Enter the index of the task to mark as complete: "))
-                mark_task_as_complete(index)
+                tasks = mark_task_as_complete(tasks, index)
             except ValueError:
                 print("Invalid index. Please enter a numeric task index.")
         elif choice == "3":    
-            view_pending_tasks()
+            view_pending_tasks(tasks)
         elif choice == "4":
-            progress = calculate_progress()
+            progress = calculate_progress(tasks)
             print(f"Progress: {progress:.2f}%")
         elif choice == "5":
             print("Exiting the program...")
