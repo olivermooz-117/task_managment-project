@@ -9,7 +9,7 @@ def validate_task_description(description):
     if len(description.strip()) == 0:
         return False, "Task description cannot be empty."
     if len(description) > 500:
-        raise ValueError("Task description cannot exceed 500 characters.")
+        return False, "Task description cannot exceed 500 characters."
     return True, ""
  
 def validate_due_date(due_date):
@@ -19,4 +19,14 @@ def validate_due_date(due_date):
         datetime.strptime(due_date, "%Y-%m-%d")
         return True, ""
     except ValueError:
-        raise ValueError("Due date must be in YYYY-MM-DD format.")
+        return False, "Due date must be in YYYY-MM-DD format."
+
+def validate_priority(priority):
+    try:
+        p = int(priority)
+        if 1 <= p <= 5:
+            return True, ""
+        else:
+            return False, "Priority must be between 1 and 5."
+    except ValueError:
+        return False, "Priority must be an integer."

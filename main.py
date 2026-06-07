@@ -13,9 +13,11 @@ def main():
         choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
-            add_task(title=input("Enter task title: "),
-                     description=input("Enter task description: "),
-                     due_date=input("Enter task due date (YYYY-MM-DD): "))
+            title = input("Enter task title: ")
+            description = input("Enter task description: ")
+            due_date = input("Enter task due date (YYYY-MM-DD): ")
+            priority = input("Enter task priority (1-5): ")
+            add_task(title, description, due_date, int(priority))
         elif choice == "2":    
             try:
                 index = int(input("Enter the index of the task to mark as complete: "))
@@ -25,12 +27,13 @@ def main():
         elif choice == "3":    
             view_pending_tasks()
         elif choice == "4":
-            print(f"Progress: {calculate_progress():.2f}%")
+            progress = calculate_progress()
+            print(f"Progress: {progress:.2f}%")
         elif choice == "5":
             print("Exiting the program...")
             break
         else:
             print("Invalid choice. Please try again.")
         
-if _name_ == "_main_":
+if __name__ == "__main__":
     main()
