@@ -16,7 +16,7 @@ def main():
             title = input("Enter task title: ")
             description = input("Enter task description: ")
             due_date = input("Enter task due date (YYYY-MM-DD): ")
-            priority = int(input("Enter task priority (1-5): "))
+            priority = input("Enter task priority (low/medium/high or 1-5): ")
             tasks = add_task(tasks, title, description, due_date, priority)
         elif choice == "2":    
             try:
